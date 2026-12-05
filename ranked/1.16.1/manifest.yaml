@@ -1,0 +1,44 @@
+# MCSR Ranked 1.16.1 — 官方源与外部工具清单
+# 本文件是安装链路的唯一事实源：PROMPT.md 引用本文件，规则变化只改这里。
+# 下载源仅限官方（GitHub Releases / 官方分发站），每条必须带 sha256 与 last_verified。
+
+meta:
+  mode: ranked
+  mc_version: "1.16.1"
+  last_verified: "2026-12-05"
+
+# MCSR Ranked 官方整合包（.mrpack，Prism/Modrinth App 导入）
+# 档位: novice→Basic / practice→Basic+w-SS / competitive→RSG 全量
+# TODO(M1): 从 MCSR-Ranked/Wiki docs/install/download.md 抓取三个 mrpack 的直链与 sha256 后填入
+official_mrpack:
+  basic:
+    url: ""        # TODO
+    sha256: ""
+  basic_with_ss:
+    url: ""        # TODO
+    sha256: ""
+  rsg_full:
+    url: ""        # TODO
+    sha256: ""
+
+# 外部工具（Ranked 规则页合法名单内）
+external_tools:
+  - name: Ninjabrain Bot
+    purpose: stronghold 三角定位
+    repo: https://github.com/ninjabrain1/Ninjabrain-Bot
+    download_url: ""   # TODO: Releases 最新版
+    sha256: ""
+    profiles: [practice, competitive]
+    last_verified: ""
+  - name: Jingle
+    purpose: 重置/多实例管理（DuncanRuns 版，Windows 多实例层入口）
+    repo: https://github.com/DuncanRuns/Jingle
+    download_url: ""   # TODO: Releases 最新版
+    sha256: ""
+    profiles: [practice, competitive]
+    last_verified: ""
+
+# 个人配置层模板（config/ 目录）
+config_templates:
+  options_keys: ranked/1.16.1/config/options-keys.md      # TODO(M2)
+  standardsettings: ranked/1.16.1/config/standardsettings.json  # TODO(M2)
