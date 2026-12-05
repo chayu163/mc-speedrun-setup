@@ -39,13 +39,13 @@
 
 2.3 将 .mrpack 导入 Prism Launcher（新建实例向导支持直接导入 mrpack 文件），实例命名建议 `1.16.1-Ranked`。
 
-2.4 **安装系统 Java**：外部工具（Ninjabrain Bot 等 .jar 程序）需要系统 Java 才能运行；游戏本身的 Java 由 Prism 自行管理/下载，与这一步无关。先运行 `java -version` 检查：已有系统 Java 则跳过安装；否则以 manifest.yaml 的 `java_runtime` 段为准，用 winget 安装 Temurin 17 JDK：
+2.4 **安装系统 Java**：外部工具（Ninjabrain Bot 等 .jar 程序）需要系统 Java 才能运行；游戏实例也必须与外部工具**共用同一个 Java**，否则工具会失效。先运行 `java --version` 检查：已有系统 Java 则跳过安装；否则以 manifest.yaml 的 `java_runtime` 段为准，用 winget 安装 Temurin 17 JDK：
 
 ```
 winget install --id EclipseAdoptium.Temurin.17.JDK
 ```
 
-（可选）若用户想让游戏与外部工具共用同一 Java 环境，可在 Prism 实例 Settings → Java 中手动指定刚安装的 javaw 路径；否则保持默认，由 Prism 自动检测/下载游戏所需 Java（Prism 自带 Java Downloader，无需用户手动装）。
+安装后在 Prism 实例 Settings → Java 中**手动指定**刚安装的 javaw 路径（实例必须使用此 Java，不要留空让 Prism 自动检测），并勾选 **Skip Java compatibility checks**（1.16.1 + 新版 Java 会触发兼容性告警，跳过即可）。若用户拒绝安装系统 Java，则需自行配置环境变量并使用 Prism 下载的 Java，不在本指令覆盖范围内。
 
 ## 阶段 3 — 外部工具
 
@@ -58,9 +58,6 @@ rank-practice / rank-preset 档安装（工具清单、分发形式与安装方�
 
 ## 阶段 4 — 个人配置层（只有选择 rank-preset 档才执行）
 
-4.1 将本仓库 `ranked/config/` 下的配置模板（options.txt 键位、StandardSettings json）写入实例目录。通用 Agent 直接读取本地仓库文件；对话 AI 让用户打开 [config 目录](https://github.com/chayu163/mc-speedrun-setup/tree/main/ranked/config) 查看模板并照做。配置值来源与出处标注见 [ranked/config/README.md](config/README.md)。
-
-4.2 在游戏设置中检查：`entity distance`、`simulation distance`、F3 相关设置与 StandardSettings 默认值一致（首次启动后由 StandardSettings mod 自动套用）。
 
 ## 阶段 5 — 启动与验收
 
