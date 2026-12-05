@@ -31,7 +31,7 @@
 | novice / practice | Basic（或 Basic+w-SS，practice 推荐） | 核心合法 mod（SpeedRunIGT、Atum、SeedQueue 等 24 个，practice 档含 StandardSettings） |
 | competitive | RSG 全量包 | 上述全部 + 顶流常用 mod |
 
-包的下载地址与文件清单以 [ranked/1.16.1/manifest.yaml](ranked/1.16.1/manifest.yaml) 为准（agent 应先读取该文件再下载；manifest 中每条含官方源 URL 与 sha256，下载后必须校验，校验失败即停止并报告用户）。
+包的下载地址与文件清单以 [ranked/manifest.yaml](ranked/manifest.yaml) 为准（agent 应先读取该文件再下载；manifest 中每条含官方源 URL 与 sha256，下载后必须校验，校验失败即停止并报告用户）。
 
 2.3 将 .mrpack 导入 Prism Launcher（新建实例向导支持直接导入 mrpack 文件），实例命名建议 `1.16.1-Ranked`。
 
@@ -47,7 +47,7 @@
 
 ## 阶段 4 — 个人配置层（competitive 档）
 
-4.1 将本仓库 `ranked/1.16.1/config/` 下的配置模板（options.txt 键位、StandardSettings json）写入实例目录。配置值来源与出处标注见 [ranked/1.16.1/config/README.md](ranked/1.16.1/config/README.md)。
+4.1 将本仓库 `ranked/config/` 下的配置模板（options.txt 键位、StandardSettings json）写入实例目录。配置值来源与出处标注见 [ranked/config/README.md](ranked/config/README.md)。
 
 4.2 在游戏设置中检查：`entity distance`、`simulation distance`、F3 相关设置与 StandardSettings 默认值一致（首次启动后由 StandardSettings mod 自动套用）。
 

@@ -11,7 +11,7 @@
 3. 过程中只有一步需要你手动：登录微软账号
 
 ```
-https://raw.githubusercontent.com/chayu163/mc-speedrun-setup/main/PROMPT.md
+https://raw.githubusercontent.com/chayu163/mc-speedrun-setup/main/ranked/PROMPT.md
 ```
 
 > 当前支持：**MCSR Ranked（1.16.1）/ Windows**。macOS/Linux 请参考 [shared/manual-setup.md](shared/manual-setup.md) 手动步骤。
@@ -31,21 +31,22 @@ mod 安装层完全引用官方源、零维护；本仓库的增量价值在**�
 ## 仓库结构
 
 ```
-PROMPT.md              # 安装指令：用户粘给 agent 的入口
 MAINTENANCE.md         # 维护者核对清单与合规性检查方法
 shared/                # 跨模式通用内容（Java 安装、手动步骤等）
-ranked/                # MCSR Ranked 模式
-  1.16.1/
-    modules/           # 技术百科：Overworld / Nether / Bastion / Fortress / Stronghold / End
-    SUMMARY.md         # 机器索引：每项技术一行摘要，供 agent 检索
+ranked/                # MCSR Ranked 模式（官方固定 1.16.1）
+  PROMPT.md            # 安装指令：用户粘给 agent 的入口
+  manifest.yaml        # 安装事实源：官方 mrpack、外部工具、配置模板
+  modules/             # 技术百科：Overworld / Nether / Bastion / Fortress / Stronghold / End
+  SUMMARY.md           # 机器索引：每项技术一行摘要，供 agent 检索
+  config/              # 个人配置层模板（键位 / StandardSettings）
 rsg/                   # RSG（规划中）
 ```
 
 ## 技术百科
 
-`ranked/1.16.1/modules/` 下按游戏流程分模块成文，每项技术给出：原理、操作方法、配置要求、代表玩家、优势与局限、Ranked 适用性、证据链接。无法证实的说法一律标注**尚未验证**；有争议的技术明确标注争议点。
+`ranked/modules/` 下按游戏流程分模块成文，每项技术给出：原理、操作方法、配置要求、代表玩家、优势与局限、Ranked 适用性、证据链接。无法证实的说法一律标注**尚未验证**；有争议的技术明确标注争议点。
 
-详见 [ranked/1.16.1/SUMMARY.md](ranked/1.16.1/SUMMARY.md)。
+详见 [ranked/SUMMARY.md](ranked/SUMMARY.md)。
 
 ## 维护
 

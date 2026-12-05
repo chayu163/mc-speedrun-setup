@@ -6,7 +6,7 @@
 
 | 内容 | 核对方法 | 频率 |
 |---|---|---|
-| `ranked/1.16.1/manifest.yaml` | 官方 mrpack 与外部工具的 Releases 是否有新版/失效 | 规则变更时 + 每季度 |
+| `ranked/manifest.yaml` | 官方 mrpack 与外部工具的 Releases 是否有新版/失效 | 规则变更时 + 每季度 |
 | 外部工具下载链接与 sha256 | 对应 GitHub Releases 页面 | 每季度 |
 | 个人配置层（config/） | 出处视频/仓库是否仍可得 | 低频 |
 | 百科内容 | 见各模块文末来源链接 | 按需 |
