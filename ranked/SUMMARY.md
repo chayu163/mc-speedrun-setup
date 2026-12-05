@@ -18,7 +18,7 @@
 （待灌装 — modules/stronghold.md；注意 Divine Travel 在 Ranked 种子过滤下的适用性待确认）
 
 ## End
-（调研已完成，成文待写 — modules/end.md）
+（详见 [modules/end.md](modules/end.md)）
 - One Cycle | 稳定/风险两档；主流 setup：front/back/side/offset | 主流
 - Zero Cycle | 龙首 perch 前于传送门顶炸杀；高风险高回报 | 进阶
 - Perch Manipulation | 用投射物打断龙的盘旋相位诱导落地 | 主流 | 证据: r/minecraftspeedrun 多帖
