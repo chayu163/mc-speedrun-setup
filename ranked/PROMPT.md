@@ -61,17 +61,7 @@ rank-practice / rank-preset 档安装（工具清单、分发形式与安装方�
 
 ## 阶段 5 — 启动与验收
 
-5.1 **用户手动步骤**：启动 Prism Launcher → 启动 1.16.1-Ranked 实例 → 微软账号登录（唯一人工步骤）。
 
-5.2 验收清单（通用 Agent 与用户逐项确认；对话 AI 让用户逐项自查并反馈）：
-- [ ] 游戏能进入 1.16.1，左上角 SpeedRunIGT 计时显示
-- [ ] 按 Atum 的重置键可快速创建新世界
-- [ ] StandardSettings 生效（rank-practice / rank-preset 档）
-- [ ] Ninjabrain Bot 打开且能接收游戏输出（F3+C 后弹出计算结果）
-- [ ] Toolscreen 随游戏注入生效（游戏内 Ctrl+I 可呼出其设置）
-- [ ] Jingle 运行正常（如安装）
-
-5.3 向用户报告：装了什么、各工具怎么打开、遇到的问题。
 
 ## 异常处理
 
