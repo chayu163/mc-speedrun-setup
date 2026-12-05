@@ -33,8 +33,8 @@
 
 | 档位 | 包 | 内容 |
 |---|---|---|
-| rank-novice | `basic` | 核心合法 mod（SpeedRunIGT、Atum、SeedQueue 等 24 个） |
-| rank-practice | `basic_with_ss` | 上述全部 + StandardSettings（设置自动标准化） |
+| rank-novice | `basic` | Ranked mod 本体 + 12 个性能/底层 mod（Sodium、Lithium、Starlight、Fast Reset 等，共 13 个） |
+| rank-practice | `basic_with_ss` | 上述全部 + StandardSettings（设置自动标准化，共 14 个） |
 | rank-preset | `basic_with_ss` | 同 rank-practice 包；差异在阶段 4 的配置预设 |
 
 2.3 将 .mrpack 导入 Prism Launcher（新建实例向导支持直接导入 mrpack 文件），实例命名建议 `1.16.1-Ranked`。
