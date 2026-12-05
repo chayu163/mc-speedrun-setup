@@ -9,7 +9,7 @@ meta:
   last_verified: "2026-12-05"
 
 # MCSR Ranked 官方整合包（.mrpack，Prism/Modrinth App 导入）
-# 档位: novice→Basic / practice→Basic+w-SS / competitive→RSG 全量
+# 档位: rank-novice→Basic / rank-practice→Basic+w-SS / rank-preset→Basic+w-SS+配置预设
 # 来源: MCSR-Ranked/Wiki docs/install/download.md（分发由 RedLime/MCSRMods 托管）
 official_mrpack:
   basic:
@@ -18,25 +18,19 @@ official_mrpack:
   basic_with_ss:
     url: https://redlime.github.io/MCSRMods/modpacks/v4/MCSRRanked-Windows-1.16.1-Basic-w-SS.mrpack
     sha256: ""
-  rsg_full:
-    url: https://redlime.github.io/MCSRMods/modpacks/v4/MCSRRanked-Windows-1.16.1-RSG.mrpack
-    sha256: ""
 
 # 外部工具（Ranked 规则页合法名单内）
+# download_url 为占位：agent 安装时应打开 repo 的 Releases 页现查最新稳定版下载链接（勿用 pre-release）。
 external_tools:
   - name: Ninjabrain Bot
     purpose: stronghold 三角定位
     repo: https://github.com/ninjabrain1/Ninjabrain-Bot
-    download_url: https://github.com/ninjabrain1/Ninjabrain-Bot/releases/latest/download/Ninjabrain-Bot-1.5.2.jar
-    sha256: ""
-    profiles: [practice, competitive]
+    profiles: [rank-practice, rank-preset]
     last_verified: "2026-12-05"
   - name: Jingle
     purpose: 重置/多实例管理（DuncanRuns 版，Windows 多实例层入口）
     repo: https://github.com/DuncanRuns/Jingle
-    download_url: https://github.com/DuncanRuns/Jingle/releases/latest/download/Jingle-2.0.0%2Bpre6.jar
-    sha256: ""
-    profiles: [practice, competitive]
+    profiles: [rank-practice, rank-preset]
     last_verified: "2026-12-05"
 
 # 个人配置层模板（config/ 目录）
