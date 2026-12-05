@@ -1,14 +1,13 @@
 # mc-speedrun-setup
 
-**把一个网址粘给你的 AI agent，它就能在你的电脑上装出一套高水平的 Minecraft 速通环境。**
+**把一个网址粘给 AI / agent，它就能帮助在你的电脑上装出一套高水平的 Minecraft 速通环境。**
 
 本项目同时是一部面向人和 AI 的中文速通百科（Minecraft Speedrun Encyclopedia）。
 
-## 给用户的三行说明
+## Quick start
 
 1. 复制下面这个链接
-2. 粘贴给你的任意 AI agent（Claude Code、Codex CLI 等），说"读取这个网址并按它执行"
-3. 过程中只有一步需要你手动：登录微软账号
+2. 粘贴给你的任意 AI（通用 Agent 如 Claude Code、Codex 会自动安装；DeepSeek、ChatGPT、豆包等对话 AI 会逐步引导你手动完成）
 
 ```
 https://raw.githubusercontent.com/chayu163/mc-speedrun-setup/main/ranked/PROMPT.md
@@ -42,11 +41,8 @@ ranked/                # MCSR Ranked 模式（官方固定 1.16.1）
 rsg/                   # RSG（规划中）
 ```
 
-## 技术百科
+## 百科 （TODO）
 
-`ranked/modules/` 下按游戏流程分模块成文，每项技术给出：原理、操作方法、配置要求、代表玩家、优势与局限、Ranked 适用性、证据链接。无法证实的说法一律标注**尚未验证**；有争议的技术明确标注争议点。
-
-详见 [ranked/SUMMARY.md](ranked/SUMMARY.md)。
 
 ## 维护
 
@@ -54,7 +50,7 @@ mod 合法性由官方源消化，本仓库只需维护：外部工具链接有�
 
 ## 贡献
 
-见 [CONTRIBUTING.md](CONTRIBUTING.md) — 核心原则：本仓库同时面向人和 AI agent 写作，内容宁可标注"尚未验证"，不可编造。
+见 [CONTRIBUTING.md](CONTRIBUTING.md) — 核心原则：本仓库同时面向人和 AI / Agent 写作，内容宁可标注"尚未验证"，不可编造。
 
 ## License
 
