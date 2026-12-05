@@ -6,9 +6,9 @@
 
 | 内容 | 核对方法 | 频率 |
 |---|---|---|
-| `ranked/manifest.yaml` | 官方 mrpack 与外部工具的 Releases 是否有新版/失效 | 规则变更时 + 每季度 |
-| 外部工具下载链接与 sha256 | 对应 GitHub Releases 页面 | 每季度 |
-| 个人配置层（config/） | 出处视频/仓库是否仍可得 | 低频 |
+| `ranked/manifest.yaml` | 官方 mrpack 链接有效性、外部工具 Releases 是否有新版 | 规则变更时 + 每季度 |
+| 外部工具 Releases | 对应 GitHub Releases 页面（稳定版存在即可，链接由 agent 现查） | 每季度 |
+| 配置预设（config/） | 出处视频/仓库是否仍可得 | 低频 |
 | 百科内容 | 见各模块文末来源链接 | 按需 |
 
 ## 合规性核对入口
@@ -20,8 +20,8 @@
 ## 核对流程
 
 1. 打开 legal-mods 与 Ranked wiki，确认合法名单有无变化。
-2. 逐一打开 manifest.yaml 中的下载 URL，确认可达、版本未失效。
-3. 重新计算 sha256，更新 `last_verified` 字段。
+2. 打开 manifest.yaml 中各工具 repo 的 Releases 页，确认存在最新稳定版。
+3. 更新 `last_verified` 字段（sha256 校验待流程跑通后设计）。
 4. 如有变化：改 manifest 一行即可，PROMPT.md 无需改动（它只引用 manifest）。
 
 ## 工具生态现状备忘（2026-12 调研结论）
