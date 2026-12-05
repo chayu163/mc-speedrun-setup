@@ -19,17 +19,41 @@ official_mrpack:
     url: https://redlime.github.io/MCSRMods/modpacks/v4/MCSRRanked-Windows-1.16.1-Basic-w-SS.mrpack
     sha256: ""
 
-# 外部工具（Ranked 规则页合法名单内）
-# download_url 为占位：agent 安装时应打开 repo 的 Releases 页现查最新稳定版下载链接（勿用 pre-release）。
+# Java 运行时（供外部 .jar 工具使用，必装；游戏内 Java 由 Prism 管理无需用户安装）
+# 先检查 java -version，已有则跳过；否则由 winget 安装 Eclipse Temurin 17 JDK
+# agent 执行 winget install --id EclipseAdoptium.Temurin.17.JDK
+java_runtime:
+  package_id: EclipseAdoptium.Temurin.17.JDK
+  installer: winget
+  check: java -version
+  note: >
+    外部 .jar 工具（Ninjabrain Bot、Jingle）运行必需。
+    若用户已有系统 Java（java -version 可运行），跳过安装。
+    Prism 启动游戏所用 Java 由启动器自行管理/下载，与本项无关。
+
+# 外部工具（Ranked 规则页合法名单内：Ninjabrain Bot / Toolscreen / Jingle，2026-12 核对）
+# agent 安装时打开 repo 的 Releases 页现查最新稳定版下载链接（勿用 pre-release；注意部分项目
+# 的 tag 可能含 "pre" 字样但被标记为正式版，以 GitHub prerelease 标志为准）。
 external_tools:
   - name: Ninjabrain Bot
     purpose: stronghold 三角定位
     repo: https://github.com/ninjabrain1/Ninjabrain-Bot
+    artifact: jar                        # 仅 .jar 分发，需系统 Java（见 java_runtime）
+    install: 下载到 %USERPROFILE%\mcsr-tools\，用系统 Java 运行（javaw -jar）
+    profiles: [rank-practice, rank-preset]
+    last_verified: "2026-12-05"
+  - name: Toolscreen
+    purpose: 窗口拉伸（测眼放大/去雾/F3 重绑定）；像素级测眼必备，与 Ninjabrain Bot 配套
+    repo: https://github.com/jojoe77777/Toolscreen
+    artifact: exe                        # 提供 exe 与 jar 两种分发，Windows 用 exe
+    install: 复制到 Prism 实例根目录（实例文件夹，非 minecraft 子目录、非 mods 文件夹），双击运行安装器；游戏运行时以注入方式加载
     profiles: [rank-practice, rank-preset]
     last_verified: "2026-12-05"
   - name: Jingle
     purpose: 重置/多实例管理（DuncanRuns 版，Windows 多实例层入口）
     repo: https://github.com/DuncanRuns/Jingle
+    artifact: jar
+    install: 下载到 %USERPROFILE%\mcsr-tools\，用系统 Java 运行（javaw -jar）
     profiles: [rank-practice, rank-preset]
     last_verified: "2026-12-05"
 

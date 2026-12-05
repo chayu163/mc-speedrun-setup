@@ -39,14 +39,22 @@
 
 2.3 将 .mrpack 导入 Prism Launcher（新建实例向导支持直接导入 mrpack 文件），实例命名建议 `1.16.1-Ranked`。
 
+2.4 **安装系统 Java**：外部工具（Ninjabrain Bot 等 .jar 程序）需要系统 Java 才能运行；游戏本身的 Java 由 Prism 自行管理/下载，与这一步无关。先运行 `java -version` 检查：已有系统 Java 则跳过安装；否则以 manifest.yaml 的 `java_runtime` 段为准，用 winget 安装 Temurin 17 JDK：
+
+```
+winget install --id EclipseAdoptium.Temurin.17.JDK
+```
+
+（可选）若用户想让游戏与外部工具共用同一 Java 环境，可在 Prism 实例 Settings → Java 中手动指定刚安装的 javaw 路径；否则保持默认，由 Prism 自动检测/下载游戏所需 Java（Prism 自带 Java Downloader，无需用户手动装）。
+
 ## 阶段 3 — 外部工具
 
-rank-practice / rank-preset 档安装（工具清单以 manifest.yaml 的 `external_tools` 段为准）：
+rank-practice / rank-preset 档安装（工具清单、分发形式与安装方式以 manifest.yaml 的 `external_tools` 段为准）：
 
-对每个工具：打开其 `repo` 的 GitHub Releases 页，找最新**稳定版**（不要 pre-release）的下载链接，下载到 `%USERPROFILE%\mcsr-tools\`，创建桌面快捷方式。
+- **Ninjabrain Bot**（要塞三角定位，Ranked 合法）— .jar 分发，下载到 `%USERPROFILE%\mcsr-tools\`，创建桌面快捷方式；依赖阶段 2.4 的系统 Java，用 `javaw -jar <文件>` 启动，双击打不开时先用 Jarfix 修复 .jar 关联（https://github.com/qMaxXen/Jarfix/releases/latest ）。
+- **Toolscreen**（窗口拉伸：测眼放大/去雾/按键重绑定，Ranked 合法，与 Ninjabrain Bot 配套）— Windows 用 exe 分发，**复制到 Prism 实例根目录**（实例文件夹本身，不是 minecraft 子目录，也不是 mods 文件夹），双击运行其安装器；游戏运行时以注入方式加载，游戏内按 Ctrl+I 呼出。
 
-- **Ninjabrain Bot**（要塞三角定位，Ranked 合法）
-- **Jingle**（DuncanRuns 版，重置/多实例管理，Ranked 合法）— Windows 上作为多实例/宏层的统一入口
+对每个工具：打开其 `repo` 的 GitHub Releases 页，找最新**稳定版**（以 GitHub 的 pre-release 标志为准，勿只看 tag 名称——部分项目 tag 含 "pre" 字样但被标记为正式版）的下载链接下载。工具配置默认值即可，进阶配置（测眼灵敏度等）属阶段 4。
 
 ## 阶段 4 — 个人配置层（只有选择 rank-preset 档才执行）
 
@@ -62,7 +70,8 @@ rank-practice / rank-preset 档安装（工具清单以 manifest.yaml 的 `exter
 - [ ] 游戏能进入 1.16.1，左上角 SpeedRunIGT 计时显示
 - [ ] 按 Atum 的重置键可快速创建新世界
 - [ ] StandardSettings 生效（rank-practice / rank-preset 档）
-- [ ] Ninjabrain Bot 打开且能接收游戏输出
+- [ ] Ninjabrain Bot 打开且能接收游戏输出（F3+C 后弹出计算结果）
+- [ ] Toolscreen 随游戏注入生效（游戏内 Ctrl+I 可呼出其设置）
 - [ ] Jingle 运行正常（如安装）
 
 5.3 向用户报告：装了什么、各工具怎么打开、遇到的问题。
@@ -72,3 +81,4 @@ rank-practice / rank-preset 档安装（工具清单以 manifest.yaml 的 `exter
 - 任何下载 URL 404 → 停止，报告用户，并请用户在仓库提 issue（附本仓库 MAINTENANCE.md 中的核对说明）。
 - Prism 导入 mrpack 失败 → 重新下载 mrpack 确认完整，确认 Prism 版本 ≥ 1.1。
 - 工具 Releases 页找不到稳定版 → 停止询问用户（勿自行改用 pre-release）。
+- .jar 工具双击无反应 → 先运行 Jarfix（https://github.com/qMaxXen/Jarfix/releases/latest ）修复 .jar 关联；仍失败则用命令行 `javaw -jar <文件>` 启动，并确认系统 Java 已安装（阶段 2.4）。
