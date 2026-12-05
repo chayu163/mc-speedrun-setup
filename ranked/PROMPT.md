@@ -24,30 +24,28 @@
 
 2.1 若用户未装启动器：下载并安装 [Prism Launcher](https://prismlauncher.org/download/)（官方安装包）。
 
-2.2 下载 MCSR Ranked 官方整合包（.mrpack）。档位对应：
+2.2 下载 MCSR Ranked 官方整合包（.mrpack），下载地址以 [ranked/manifest.yaml](manifest.yaml) 的 `official_mrpack` 段为准（先读取该文件再下载）：
 
 | 档位 | 包 | 内容 |
 |---|---|---|
-| novice / practice | Basic（或 Basic+w-SS，practice 推荐） | 核心合法 mod（SpeedRunIGT、Atum、SeedQueue 等 24 个，practice 档含 StandardSettings） |
-| competitive | RSG 全量包 | 上述全部 + 顶流常用 mod |
-
-包的下载地址与文件清单以 [ranked/manifest.yaml](ranked/manifest.yaml) 为准（agent 应先读取该文件再下载；manifest 中每条含官方源 URL 与 sha256，下载后必须校验，校验失败即停止并报告用户）。
+| novice | `basic` | 核心合法 mod（SpeedRunIGT、Atum、SeedQueue 等 24 个） |
+| practice | `basic_with_ss` | 上述全部 + StandardSettings（设置自动标准化） |
+| competitive | `rsg_full` | RSG 全量 mod |
 
 2.3 将 .mrpack 导入 Prism Launcher（新建实例向导支持直接导入 mrpack 文件），实例命名建议 `1.16.1-Ranked`。
 
 ## 阶段 3 — 外部工具
 
-按档位安装（下载地址以 manifest.yaml 的 `external_tools` 段为准）：
+practice / competitive 档安装（下载地址以 manifest.yaml 的 `external_tools` 段为准）：
 
-- **Ninjabrain Bot**（要塞三角定位，Ranked 合法）：从其 GitHub Releases 下载 jar 或 exe。
-- **Jingle**（DuncanRuns 版，重置/多实例管理，Ranked 合法）：从其 GitHub Releases 下载。Windows 上作为多实例/宏层的统一入口。
-- practice / competitive 档还需要：Toolscreen 等练习辅助 mod（若 manifest 中列出）。
+- **Ninjabrain Bot**（要塞三角定位，Ranked 合法）：下载 jar 到 `%USERPROFILE%\mcsr-tools\`，创建桌面快捷方式。
+- **Jingle**（DuncanRuns 版，重置/多实例管理，Ranked 合法）：同上。Windows 上作为多实例/宏层的统一入口。
 
-外部工具均为独立程序，安装 = 下载到固定目录（建议 `%USERPROFILE%\mcsr-tools\`）+ 创建桌面快捷方式。
+外部工具均为独立程序，安装 = 下载到固定目录 + 快捷方式。
 
 ## 阶段 4 — 个人配置层（competitive 档）
 
-4.1 将本仓库 `ranked/config/` 下的配置模板（options.txt 键位、StandardSettings json）写入实例目录。配置值来源与出处标注见 [ranked/config/README.md](ranked/config/README.md)。
+4.1 将本仓库 `ranked/config/` 下的配置模板（options.txt 键位、StandardSettings json）写入实例目录。配置值来源与出处标注见 [ranked/config/README.md](config/README.md)。
 
 4.2 在游戏设置中检查：`entity distance`、`simulation distance`、F3 相关设置与 StandardSettings 默认值一致（首次启动后由 StandardSettings mod 自动套用）。
 
@@ -66,6 +64,6 @@
 
 ## 异常处理
 
-- 任何下载校验失败 / URL 404 → 停止，报告用户，并请用户在仓库提 issue（附本仓库 MAINTENANCE.md 中的核对说明）。
-- Prism 导入 mrpack 失败 → 确认 mrpack 文件完整（sha256），确认 Prism 版本 ≥ 1.1。
+- 任何下载 URL 404 → 停止，报告用户，并请用户在仓库提 issue（附本仓库 MAINTENANCE.md 中的核对说明）。
+- Prism 导入 mrpack 失败 → 重新下载 mrpack 确认完整，确认 Prism 版本 ≥ 1.1。
 - Java 版本冲突 → 1.16.1 使用 Java 8，Prism 实例设置中可指定运行时。
